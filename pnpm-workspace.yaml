@@ -1,0 +1,14 @@
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: false
+
+overrides:
+  ember-cli-htmlbars: ^7.0.1
+  ember-auto-import: ^2.13.1
+  ember-source: ~7.4.1
+  '@glimmer/component': ^2.2.1
+
+minimumReleaseAgeExclude:
+  - '@wovenui/components@1.4.2'
+  - '@wovenui/components@1.4.3'
+  - '@wovenui/core@2.6.1'
