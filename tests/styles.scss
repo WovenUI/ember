@@ -1,0 +1,3 @@
+// Core tokens, base styles and utility classes once, then the kit, as a consuming app loads them.
+@use "@wovenui/core" with ($generate-utility-classes: true, $feature-flags: ("tooltips": false));
+@use "../styles/index";
