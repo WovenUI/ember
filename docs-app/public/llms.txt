@@ -1,0 +1,76 @@
+# WovenUI Ember
+
+> `@wovenui/ember` is a set of Glimmer components for Ember that render the markup of the WovenUI CSS kit (`@wovenui/components`), styled from the design tokens of WovenUI core (`@wovenui/core`). Native `dialog`, `details`, `select` and input elements, focus, keyboard and ARIA wiring, right to left support, theming through core tokens, and both `.gjs` and classic `.hbs` templates. Peer range: `ember-source` `>= 6.4.0`.
+
+Install the package with `@wovenui/components` and `@wovenui/core`, configure core, load the kit styles and mount the four hosts. See [Overview](https://wovenui.com/ember/docs/).
+
+The WovenUI Ember guide for AI assistants (what the kit is, how to choose a component, install, rules, limitations, anti-patterns, and the arguments, callbacks and blocks of every component) is in [ember/llms-full.txt](https://wovenui.com/ember/llms-full.txt).
+The WovenUI Components guide (markup, modifiers, parts and states of every kit component) is in [components/llms-full.txt](https://wovenui.com/components/llms-full.txt).
+The WovenUI core guide (syntax rules, every mixin, tokens, configuration) is in [llms-full.txt](https://wovenui.com/llms-full.txt), and the core index is in [llms.txt](https://wovenui.com/llms.txt).
+
+## Getting started
+
+- [Overview](https://wovenui.com/ember/docs/): Glimmer components over the WovenUI SCSS component layer.
+- [Hosts and services](https://wovenui.com/ember/docs/internals): Everything behind the components: the four hosts, the services they drive, and the modifiers that position and trap.
+- [Utilities](https://wovenui.com/ember/docs/utilities): Logical-direction classes from core, plus the kit's mirror class.
+
+## Actions
+
+- [Button](https://wovenui.com/ember/docs/button): Triggers an action, submits a form, or links to a route.
+
+## Data display
+
+- [Avatar](https://wovenui.com/ember/docs/avatar): Image, initials or icon representing a person, with an optional status dot.
+- [Badge](https://wovenui.com/ember/docs/badge): Inline status label, standalone count bubble, or a corner bubble anchored to wrapped content.
+- [List](https://wovenui.com/ember/docs/list): Ordered, unordered and term/description lists from data or markup.
+- [Tag](https://wovenui.com/ember/docs/tag): Compact label for categories and filters, optionally removable or selectable.
+- [Timeline](https://wovenui.com/ember/docs/timeline): Vertical sequence of events with colored markers.
+
+## Feedback and status
+
+- [Alert](https://wovenui.com/ember/docs/alert): Inline message in five role colors, with optional description, actions and dismiss.
+- [Dot, Spinner, Skeleton](https://wovenui.com/ember/docs/indicators): Presence, loading and placeholder indicators.
+- [Empty state](https://wovenui.com/ember/docs/empty-state): Placeholder for a list or region with nothing to show yet.
+- [Progress](https://wovenui.com/ember/docs/progress): Linear bar and circular ring for determinate and indeterminate progress.
+
+## Surfaces and text
+
+- [Card and Stat](https://wovenui.com/ember/docs/card): Surfaces and rows that group related content.
+- [Code](https://wovenui.com/ember/docs/code): Inline code, code blocks and a clipboard-copy control, as raw markup classes.
+- [Divider](https://wovenui.com/ember/docs/divider): Horizontal or vertical rule, plain, dashed or labeled.
+- [Panel and Toolbar](https://wovenui.com/ember/docs/panel): Bordered content region and a horizontal control bar.
+- [Typography](https://wovenui.com/ember/docs/typography): Headings and body text on the kit's type scale.
+
+## Navigation and layout
+
+- [Breadcrumb](https://wovenui.com/ember/docs/breadcrumb): Navigable trail to the current page.
+- [Page header](https://wovenui.com/ember/docs/page-header): Title block with breadcrumb, meta and actions slots.
+- [Pagination](https://wovenui.com/ember/docs/pagination): Page list with status text and an optional per-page select.
+- [Shell](https://wovenui.com/ember/docs/shell): Sidebar, sidebar links and topbar: the frame around every authenticated route.
+
+## Forms
+
+- [Checkbox, Radio, Toggle](https://wovenui.com/ember/docs/checkbox): Boolean and single-choice controls built on native inputs.
+- [Field and layout](https://wovenui.com/ember/docs/field): Label, message and help around any control; action rows and filter rows.
+- [Form](https://wovenui.com/ember/docs/form): Every form state on one page: spacing, validation, floating labels, horizontal and custom controls.
+- [Input, Textarea, Select](https://wovenui.com/ember/docs/input): Native text controls with the kit's sizes, states and addons.
+- [Segmented](https://wovenui.com/ember/docs/segmented): Single- or multi-choice control rendered as one joined switch.
+
+## Overlays and disclosure
+
+- [Accordion](https://wovenui.com/ember/docs/accordion): Stacked disclosure panels, single or multiple open.
+- [Confirm dialog](https://wovenui.com/ember/docs/confirm): Yes/no alert dialog on the kit confirm modal, as a component or through the dialogs service.
+- [Drawer](https://wovenui.com/ember/docs/drawer): Native dialog docked to an edge, sliding in over a backdrop and out again.
+- [Dropdown](https://wovenui.com/ember/docs/dropdown): Select-like menu with groups, search, keyboard navigation, remote options and creation.
+- [Modal](https://wovenui.com/ember/docs/modal): Native dialog with backdrop, focus trap and scroll lock.
+- [Popover](https://wovenui.com/ember/docs/popover): Click-triggered panel, hosted on the nearest layer.
+- [Tooltip](https://wovenui.com/ember/docs/tooltip): One delegated mechanism: a data attribute on any element.
+
+## Interactive components
+
+- [Table](https://wovenui.com/ember/docs/table): DataTable, the ember-table wrapper with the kit's table look: pinning, reorder, sort, column options, selection, trees and inline editing.
+- [Tabs](https://wovenui.com/ember/docs/tabs): Tab list with an optional panel, controlled or uncontrolled.
+
+## Patterns
+
+- [Page recipes](https://wovenui.com/ember/docs/recipes): List and detail page recipes with the declared table cells.
