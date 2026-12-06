@@ -1,0 +1,15 @@
+{{#if this.isOpen}}
+  {{#in-element this.layerElement insertBefore=null}}
+    <div class="wu-autocomplete">
+      <div
+        class="wu-autocomplete-list"
+        {{did-insert this.registerMenu}}
+        {{will-destroy this.forgetMenu}}
+        {{on "keydown" this.handleKeydown}}
+        {{anchor this.rootElement placement="bottom" align="start" gap=4 matchWidth=true onDismiss=this.close}}
+      >
+        ...
+      </div>
+    </div>
+  {{/in-element}}
+{{/if}}
