@@ -1,0 +1,25 @@
+import { and, not, or } from 'ember-truth-helpers';
+import Icon from './icon.gjs';
+
+<template>
+  {{! Shared across tag modes so button, anchor and LinkTo cannot drift apart. }}
+  {{#if (and (or @hasIconBlock @btn.hasIcon) (not @btn.iconAtEnd))}}
+    {{#if @btn.isLoading}}
+      <span class="wu-spinner sm" aria-hidden="true" data-test-wu-button-icon></span>
+    {{else}}
+      <span aria-hidden="true" data-test-wu-button-icon>
+        {{#if @hasIconBlock}}{{yield to="icon"}}{{else if @btn.isPhosphorIcon}}<Icon @icon={{@btn.iconName}} />{{else}}{{@btn.iconName}}{{/if}}
+      </span>
+    {{/if}}
+  {{/if}}
+
+  {{#unless @btn.isIconOnly}}
+    {{#if @hasBlock}}{{yield}}{{else}}{{@text}}{{/if}}
+  {{/unless}}
+
+  {{#if (and (or @hasIconBlock @btn.hasIcon) @btn.iconAtEnd)}}
+    <span aria-hidden="true" data-test-wu-button-icon>
+      {{#if @hasIconBlock}}{{yield to="icon"}}{{else if @btn.isPhosphorIcon}}<Icon @icon={{@btn.iconName}} />{{else}}{{@btn.iconName}}{{/if}}
+    </span>
+  {{/if}}
+</template>
