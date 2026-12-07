@@ -15,17 +15,18 @@ Glimmer components for Ember that render the WovenUI components kit and own its 
 ## Install
 
 ```bash
-pnpm add @wovenui/ember @wovenui/components @wovenui/core sass-embedded
+npm install -D @wovenui/ember sass-embedded @wovenui/core
 ```
 
-`@wovenui/core` is a peer dependency: your app configures it. `ember-source` and `@glimmer/component` are peers too. `@wovenui/components` is a dependency of the kit; it is named here because it provides the `wu-*` classes the components render.
+`@wovenui/core` is a peer dependency: your app configures it. `ember-source` and `@glimmer/component` are peers too. `@wovenui/components`, which provides the `wu-*` classes the components render, is a dependency of the kit and installs with it.
 
 The data table builds on `ember-table`, a classic addon, and an Ember 7 app needs two settings for it, or the build fails. Override `ember-cli-htmlbars`, because `ember-table` pulls a version that crashes on Ember 7:
 
-```yaml
-# pnpm-workspace.yaml
-overrides:
-  ember-cli-htmlbars: ^7.0.1
+```json
+// package.json (pnpm: overrides in pnpm-workspace.yaml; yarn: resolutions)
+"overrides": {
+  "ember-cli-htmlbars": "^7.0.1"
+}
 ```
 
 Turn off test selector stripping in the `EmberApp` options of `ember-cli-build`, because stripping fails while compiling `ember-table`:

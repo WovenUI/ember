@@ -222,10 +222,10 @@ function llms(docs) {
     ),
     '## Install',
     [
-      '- `pnpm add @wovenui/ember @wovenui/components @wovenui/core sass-embedded`. `@wovenui/core` is a peer dependency the app configures; `ember-source` and `@glimmer/component` are peers too.',
+      '- `npm install -D @wovenui/ember sass-embedded @wovenui/core`. `@wovenui/components` is a dependency of the kit and installs with it. `@wovenui/core` is a peer dependency the app configures; `ember-source` and `@glimmer/component` are peers too.',
       '- In the global stylesheet, configure core first with its utility classes on and its CSS tooltips off, then load the kit once: `@use "@wovenui/core" as * with ($generate-utility-classes: true, $feature-flags: ("tooltips": false));` followed by `@use "@wovenui/ember/styles/index";`. The kit markup uses core utility classes, so they must be on; with the CSS tooltips off, one tooltip shows, not two. Compile through Vite, which resolves the package `sass` exports.',
       "- Mount the hosts once in `app/templates/application.gjs`, after `{{outlet}}` and in this order: `<ToastRegion />`, `<LayerHost />`, `<TooltipHost />`, `<DialogHost />`, each imported from its own module (`import ToastRegion from '@wovenui/ember/components/toast-region';`). An app with `app/templates/application.hbs` writes them with no imports: `<Woven::ToastRegion />`, `<Woven::LayerHost />`, `<Woven::TooltipHost />`, `<Woven::DialogHost />`.",
-      '- The data table builds on `ember-table`, a classic addon. An Ember 7 app sets `overrides: ember-cli-htmlbars: ^7.0.1` in `pnpm-workspace.yaml` and `\'ember-test-selectors\': { strip: false }` in the `EmberApp` options of `ember-cli-build`, or the build fails.',
+      '- The data table builds on `ember-table`, a classic addon. An Ember 7 app overrides `ember-cli-htmlbars` to `^7.0.1` (`overrides` in package.json for npm, `pnpm-workspace.yaml` for pnpm, `resolutions` for yarn) and sets `\'ember-test-selectors\': { strip: false }` in the `EmberApp` options of `ember-cli-build`, or the build fails.',
       '- Give `optimizeDeps` its own object in `vite.config.mjs` (`optimizeDeps: {}`). `@embroider/vite` adds its optimizer plugins to that object in place, so without one a dev server restart adds them twice and the `ember-table` templates render as code text.',
       '- Icons: `Woven::Icon` and every `@icon` that is a lowercase kebab name render Phosphor icon font classes (`ph ph-{name}`). The kit ships no icons; the app loads the Phosphor icon font.',
     ].join('\n'),
@@ -305,6 +305,7 @@ function llmsIndex(docs) {
 > \`${pkg.name}\` is a set of Glimmer components for Ember that render the markup of the WovenUI CSS kit (\`@wovenui/components\`), styled from the design tokens of WovenUI core (\`@wovenui/core\`). Peer range: \`ember-source\` \`${facts(pkg).ember}\`.
 
 - [WovenUI Ember docs](${site}docs/): install, live examples and one page per component
+- [WovenUI Ember docs index](${site}llms.txt): every docs page with its link
 - [WovenUI Ember llms-full.txt](${site}llms-full.txt): every component with its arguments, callbacks and blocks, plus rules, limitations and anti-patterns
 
 ## Components
