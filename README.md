@@ -222,7 +222,7 @@ Every component is used as `Woven::{Name}` in `.hbs` templates, or imported from
 
 ## AI guide
 
-`llms-full.txt` ships in `dist` and is also at [wovenui.com/ember/llms-full.txt](https://wovenui.com/ember/llms-full.txt). Give it to an AI coding assistant so it writes correct Ember markup: every component, its arguments, callbacks and blocks.
+`llms-full.txt` ships in `dist`, with its index `llms.txt`, and is also at [wovenui.com/ember/llms-full.txt](https://wovenui.com/ember/llms-full.txt). Give it to an AI coding assistant so it writes correct Ember markup: every component, its arguments, callbacks and blocks.
 
 ## Documentation
 

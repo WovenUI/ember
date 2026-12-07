@@ -1,7 +1,7 @@
 /dist/
 /node_modules/
 /dist-tests/
-/docs-app/generated/
+/generated/
 /tmp/
 /dist-docs/
 .DS_Store

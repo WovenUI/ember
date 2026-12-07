@@ -44,12 +44,12 @@ get classes() {
 
 ## Doc blocks
 
-`scripts/build-docs.mjs` reads the doc block of every file in `src/{components,services,modifiers,utils}` and writes `docs-app/generated/components.json`, `llms-full.txt` and the README component list. A malformed block fails the build.
+`scripts/build-docs.mjs` reads the doc block of every file in `src/{components,services,modifiers,utils}` and writes `generated/components.json` (gitignored), `dist/llms-full.txt`, `dist/llms.txt` and the README component list. A malformed block fails the build.
 
 - The block opens with the kind and name (`@component Woven::Badge`), then a one-line summary and optional paragraphs.
 - Tags: `@renders` (comma list of `wu-` classes), `@arg name {type} [default] - text`, `@callback name (args) => result - text`, `@block name - text`, `@attribute name - text`, `@state name - text`, `@method name (args) - text`, `@example hbs` or `@example js` followed by indented code, and `@since x.y.z` once.
 - No em dash or arrow characters; the script rejects them.
-- Run `pnpm docs` after changing a block.
+- Run `node scripts/build-docs.mjs` after changing a block.
 
 ## Shared mechanisms
 
@@ -62,7 +62,7 @@ Each exists once. Never build a second one.
 
 ## Right-to-left
 
-The kit runs under `<html dir="rtl">` with no per-use changes. Center an element smaller than its box with `inset: 0; margin: auto`, never a logical inset plus `translateX(-50%)`. Horizontal arrow keys read `document.documentElement.dir`. Glyphs named left or right get `flip-rtl` from `Woven::Icon`. Data that stays left to right (phone, number, email, URL inputs, code, capped counts such as `99+`) is pinned with `dir="ltr"` or `<bdi>`. Check every change on the docs app with the direction switch, in both directions.
+The kit runs under `<html dir="rtl">` with no per-use changes. Center an element smaller than its box with `inset: 0; margin: auto`, never a logical inset plus `translateX(-50%)`. Horizontal arrow keys read `document.documentElement.dir`. Glyphs named left or right get `flip-rtl` from `Woven::Icon`. Data that stays left to right (phone, number, email, URL inputs, code, capped counts such as `99+`) is pinned with `dir="ltr"` or `<bdi>`. Check every change in both directions, with `dir="rtl"` on the root.
 
 ## Validation
 
@@ -77,7 +77,7 @@ The kit runs under `<html dir="rtl">` with no per-use changes. Center an element
 ## Tests
 
 - One integration test file per component: `tests/integration/components/<name>-test.js`. Parts tested inside their parent are listed in `scripts/check-coverage.mjs`.
-- The test file names every documented arg, callback and named block, and renders the default block in block form. `node scripts/check-coverage.mjs` enforces this contract against `docs-app/generated/components.json`.
+- The test file names every documented arg, callback and named block, and renders the default block in block form. `node scripts/check-coverage.mjs` enforces this contract against `generated/components.json`.
 - Select elements by their `data-test-wu-*` hooks.
 
 ## Commands
@@ -85,9 +85,8 @@ The kit runs under `<html dir="rtl">` with no per-use changes. Center an element
 ```bash
 pnpm build          # rollup build of the addon into dist/
 pnpm test           # development build into dist-tests/, then testem
-pnpm docs           # regenerate components.json, llms-full.txt and the README list
+node scripts/build-docs.mjs  # regenerate components.json, the llms files and the README list
 pnpm lint:publish   # build, then publint
-pnpm start          # vite dev server for the docs app
 ```
 
 ## Component sources

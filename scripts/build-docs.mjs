@@ -1,6 +1,6 @@
 // Reads the doc block of every src/{components,services,modifiers,utils}/**/*.{js,gjs} into
-// docs-app/generated/components.json, llms-full.txt and llms.txt (in dist/ and docs-app/public/) and the
-// README component list.
+// generated/components.json and generated/support.json (data for check-coverage and the docs site),
+// dist/llms-full.txt, dist/llms.txt and the README component list.
 // Grammar: CONVENTIONS.md. Usage: node scripts/build-docs.mjs [--allow-missing]
 // Malformed blocks always fail. A source file without a block fails unless --allow-missing;
 // the data table cell components (components/cell/) are documented under Woven::DataTable.
@@ -296,39 +296,21 @@ function llms(docs) {
   ].join('\n\n') + '\n';
 }
 
-// llms.txt (https://llmstxt.org): the docs pages in sidebar order, each described by its page subtitle.
-async function llmsIndex() {
+// llms.txt (https://llmstxt.org): every documented item by kind with its summary, from the doc blocks only.
+function llmsIndex(docs) {
   const pkg = readPkg();
-  const f = facts(pkg);
-  const { NAV_SECTIONS } = await import(join(root, 'docs-app/nav.js'));
-  const site = 'https://wovenui.com/ember/';
-  const page = (route) => {
-    const name = route.replace(/^woven\./, '');
-    const file = join(root, 'docs-app/pages', `${name}.gjs`);
-    const subtitle = existsSync(file) ? readFileSync(file, 'utf8').match(/@subtitle="([^"]*)"/)?.[1] : null;
-    if (!subtitle) throw new Error(`llms.txt: no @subtitle in docs-app/pages/${name}.gjs`);
-    return { url: name === 'index' ? `${site}docs/` : `${site}docs/${name}`, subtitle };
-  };
-  const sections = NAV_SECTIONS.map(
-    ({ label, items }) =>
-      `## ${label}\n\n${items
-        .map(({ route, label: title }) => {
-          const { url, subtitle } = page(route);
-          return `- [${title}](${url}): ${subtitle}`;
-        })
-        .join('\n')}`
-  );
-  const intro = `# WovenUI Ember
+  const site = pkg.homepage;
+  return `# WovenUI Ember
 
-> \`${pkg.name}\` is a set of Glimmer components for Ember that render the markup of the WovenUI CSS kit (\`@wovenui/components\`), styled from the design tokens of WovenUI core (\`@wovenui/core\`). Native \`dialog\`, \`details\`, \`select\` and input elements, focus, keyboard and ARIA wiring, right to left support, theming through core tokens, and both \`.gjs\` and classic \`.hbs\` templates. Peer range: \`ember-source\` \`${f.ember}\`.
+> \`${pkg.name}\` is a set of Glimmer components for Ember that render the markup of the WovenUI CSS kit (\`@wovenui/components\`), styled from the design tokens of WovenUI core (\`@wovenui/core\`). Peer range: \`ember-source\` \`${facts(pkg).ember}\`.
 
-Install the package with \`@wovenui/components\` and \`@wovenui/core\`, configure core, load the kit styles and mount the four hosts. See [Overview](${site}docs/).
+- [WovenUI Ember docs](${site}docs/): install, live examples and one page per component
+- [WovenUI Ember llms-full.txt](${site}llms-full.txt): every component with its arguments, callbacks and blocks, plus rules, limitations and anti-patterns
 
-The WovenUI Ember guide for AI assistants (what the kit is, how to choose a component, install, rules, limitations, anti-patterns, and the arguments, callbacks and blocks of every component) is in [ember/llms-full.txt](${site}llms-full.txt).
-The WovenUI Components guide (markup, modifiers, parts and states of every kit component) is in [components/llms-full.txt](https://wovenui.com/components/llms-full.txt).
-The WovenUI core guide (syntax rules, every mixin, tokens, configuration) is in [llms-full.txt](https://wovenui.com/llms-full.txt), and the core index is in [llms.txt](https://wovenui.com/llms.txt).
+## Components
+
+${index(docs)}
 `;
-  return `${intro}\n${sections.join('\n\n')}\n`;
 }
 
 function updateReadme(docs) {
@@ -364,21 +346,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(problems.join('\n'));
     process.exit(1);
   }
-  mkdirSync(join(root, 'docs-app/generated'), { recursive: true });
+  mkdirSync(join(root, 'generated'), { recursive: true });
   mkdirSync(join(root, 'dist'), { recursive: true });
-  writeFileSync(join(root, 'docs-app/generated/components.json'), JSON.stringify({ components: docs }, null, 2) + '\n');
+  writeFileSync(join(root, 'generated/components.json'), JSON.stringify({ components: docs }, null, 2) + '\n');
   const { emberTested } = facts(readPkg());
   writeFileSync(
-    join(root, 'docs-app/generated/support.json'),
+    join(root, 'generated/support.json'),
     JSON.stringify({ emberTested: `${emberTested.slice(0, -1).join(', ')} and ${emberTested.at(-1)}` }, null, 2) + '\n',
   );
-  mkdirSync(join(root, 'docs-app/public'), { recursive: true });
-  const guide = llms(docs);
-  writeFileSync(join(root, 'dist/llms-full.txt'), guide);
-  writeFileSync(join(root, 'docs-app/public/llms-full.txt'), guide);
-  const llmsTxt = await llmsIndex();
-  writeFileSync(join(root, 'dist/llms.txt'), llmsTxt);
-  writeFileSync(join(root, 'docs-app/public/llms.txt'), llmsTxt);
+  writeFileSync(join(root, 'dist/llms-full.txt'), llms(docs));
+  writeFileSync(join(root, 'dist/llms.txt'), llmsIndex(docs));
   updateReadme(docs);
   console.log(`build-docs: ${docs.length} documented${missing.length ? `, ${missing.length} files without a block` : ''}`);
 }

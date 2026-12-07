@@ -1,6 +1,6 @@
 /**
  * This babel config is not used for publishing (rollup reads babel.publish.config.cjs).
- * It is only for the Vite test and demo build.
+ * It is only for the Vite test build.
  */
 const {
   babelCompatSupport,
