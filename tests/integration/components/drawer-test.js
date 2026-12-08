@@ -23,6 +23,23 @@ module('Integration | Component | woven/drawer', function (hooks) {
     resetDialogStateForTesting();
   });
 
+  test('@bodyLabel names the body as a focusable scroll region', async function (assert) {
+    const body = '[data-test-wu-drawer-body]';
+    this.close = () => {};
+    this.set('label', undefined);
+    await render(hbs`
+      <Woven::Drawer @open={{true}} @title="Terms" @bodyLabel={{this.label}} @onClose={{this.close}} />
+    `);
+    assert.dom(body).doesNotHaveAttribute('tabindex', 'no label, no tab stop');
+    assert.dom(body).doesNotHaveAttribute('role');
+
+    this.set('label', 'Terms text');
+    await settled();
+    assert.dom(body).hasAttribute('role', 'region');
+    assert.dom(body).hasAttribute('tabindex', '0');
+    assert.dom(body).hasAttribute('aria-label', 'Terms text');
+  });
+
   test('it mounts on open, marks itself open, and unmounts after the leave transition', async function (assert) {
     const state = new State();
     this.state = state;

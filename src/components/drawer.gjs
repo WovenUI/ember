@@ -34,6 +34,7 @@ const SIZE_CLASS = { sm: 'sm', md: null, lg: 'lg' };
  * @arg animated {boolean} [true] - Kit `animated` modifier: slides in and out when the user allows motion; false opens without motion
  * @arg closeOnBackdrop {boolean} [true] - Set false to ignore clicks outside the drawer
  * @arg closeOnEsc {boolean} [true] - Set false to ignore Escape
+ * @arg bodyLabel {string} - Names a scrolling body with no focusable control: the body gets `role="region"`, `tabindex="0"` and this `aria-label`, so keyboard users can focus and scroll it
  * @callback onClose () - Close requested by the close button, the backdrop or Escape; the caller sets `@open` to false
  * @callback onClosed () - After the leave transition has finished, or on teardown while still mounted; reset form state here so it does not flash during the slide out
  * @block header - Content of `wu-drawer-header`; replaces the title and close button. Yields the title id for `aria-labelledby`
@@ -112,7 +113,13 @@ export default class WovenDrawerComponent extends WovenDialogBaseComponent {
           </header>
         {{/if}}
 
-        <div class="wu-drawer-body" data-test-wu-drawer-body>
+        <div
+          class="wu-drawer-body"
+          role={{if @bodyLabel "region"}}
+          tabindex={{if @bodyLabel "0"}}
+          aria-label={{@bodyLabel}}
+          data-test-wu-drawer-body
+        >
           {{#if (has-block "body")}}
             {{yield to="body"}}
           {{else}}

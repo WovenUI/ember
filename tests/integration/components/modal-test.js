@@ -35,6 +35,19 @@ module('Integration | Component | woven/modal', function (hooks) {
     assert.dom(MODAL).doesNotExist('open defaults to false');
   });
 
+  test('@bodyLabel names the body as a focusable scroll region', async function (assert) {
+    this.set('label', undefined);
+    await render(hbs`<Woven::Modal @open={{true}} @title="Terms" @bodyLabel={{this.label}} @onClose={{this.onClose}} />`);
+    assert.dom(BODY).doesNotHaveAttribute('tabindex', 'no label, no tab stop');
+    assert.dom(BODY).doesNotHaveAttribute('role');
+
+    this.set('label', 'Terms text');
+    await settled();
+    assert.dom(BODY).hasAttribute('role', 'region');
+    assert.dom(BODY).hasAttribute('tabindex', '0');
+    assert.dom(BODY).hasAttribute('aria-label', 'Terms text');
+  });
+
   test('@open mounts a modal dialog and false removes it', async function (assert) {
     this.set('open', false);
     await render(hbs`

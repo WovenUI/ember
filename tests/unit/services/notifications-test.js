@@ -94,4 +94,30 @@ module('Unit | Service | notifications', function (hooks) {
 
     assert.strictEqual(service.toasts.length, 0, 'gone after the duration');
   });
+
+  test('pause() keeps a timed toast until unpause()', async function (assert) {
+    const service = this.owner.lookup('service:notifications');
+    service.add('Saved', 'success', 10);
+    service.pause();
+
+    await settled();
+    assert.strictEqual(service.toasts.length, 1, 'kept while paused');
+
+    service.unpause();
+    await settled();
+    assert.strictEqual(service.toasts.length, 0, 'gone after the time left');
+  });
+
+  test('a toast added while paused waits for unpause()', async function (assert) {
+    const service = this.owner.lookup('service:notifications');
+    service.pause();
+    service.add('Saved', 'success', 10);
+
+    await settled();
+    assert.strictEqual(service.toasts.length, 1, 'kept while paused');
+
+    service.unpause();
+    await settled();
+    assert.strictEqual(service.toasts.length, 0, 'gone after unpause');
+  });
 });

@@ -29,7 +29,7 @@ const TAGS = ['p', 'span'];
  * @arg variant {brand | secondary | success | warning | danger | info} - Core role text color utility; secondary adds `text-gray`; unknown values add nothing
  * @arg weight {normal | medium | semibold | bold} - Core `font-{weight}` utility
  * @arg muted {boolean} [false] - Kit `muted` modifier
- * @arg subtle {boolean} [false] - Core `text-subtle` utility, lighter than muted
+ * @arg subtle {boolean} [false] - Core `text-subtle` utility, lighter than muted and below 4.5:1, so for non-essential text only (icons, separators, meta)
  * @arg truncate {boolean} [false] - Core `truncate` utility: one line with an ellipsis
  * @arg clamp {2 | 3} - Core `truncate-2` or `truncate-3` utility; a number or a string
  * @arg text {string} - Content when no block is given

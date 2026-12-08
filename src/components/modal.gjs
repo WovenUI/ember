@@ -26,6 +26,7 @@ const SIZE_CLASS = { sm: 'sm', lg: 'lg', xl: 'lg', full: 'full' };
  * @arg showClose {boolean} [true] - Pass false to hide the header close button; only applies to the `@title` header
  * @arg closeOnBackdrop {boolean} [true] - Pass false to ignore a click outside the dialog
  * @arg closeOnEsc {boolean} [true] - Pass false to ignore Escape
+ * @arg bodyLabel {string} - Names a scrolling body with no focusable control: the body gets `role="region"`, `tabindex="0"` and this `aria-label`, so keyboard users can focus and scroll it
  * @callback onClose () - Close requested by the close button, the backdrop or Escape; set `@open` to false in response
  * @block header - Content of `wu-modal-header`; replaces the title, subtitle and close button; yields the title id to put on your heading
  * @block body - Content of `wu-modal-body`; wins over the default block
@@ -97,7 +98,13 @@ export default class WovenModalComponent extends WovenDialogBaseComponent {
           </header>
         {{/if}}
 
-        <div class="wu-modal-body" data-test-wu-modal-body>
+        <div
+          class="wu-modal-body"
+          role={{if @bodyLabel "region"}}
+          tabindex={{if @bodyLabel "0"}}
+          aria-label={{@bodyLabel}}
+          data-test-wu-modal-body
+        >
           {{#if (has-block "body")}}
             {{yield to="body"}}
           {{else}}
